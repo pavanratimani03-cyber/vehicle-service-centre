@@ -1,0 +1,275 @@
+{
+  "info": {
+    "name": "Vehicle Service Centre Job Card Management API",
+    "description": "CRUD and business-rule test collection for Spring Boot REST API (5 entities).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Customers",
+      "item": [
+        {
+          "name": "GET All Customers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/customers"
+          }
+        },
+        {
+          "name": "GET Customer by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/customers/1"
+          }
+        },
+        {
+          "name": "POST Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/customers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerCode\": \"CUST-2001\",\n  \"fullName\": \"Ananya Rao\",\n  \"phone\": \"9876501234\",\n  \"email\": \"ananya.rao@example.com\",\n  \"address\": \"100 Indiranagar, Bengaluru\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/customers/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerCode\": \"CUST-1001\",\n  \"fullName\": \"Aarav Mehta\",\n  \"phone\": \"9876543299\",\n  \"email\": \"aarav.mehta@example.com\",\n  \"address\": \"14 MG Road, Bengaluru\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE Customer (unreferenced)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/customers/6"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Vehicles",
+      "item": [
+        {
+          "name": "GET All Vehicles",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/vehicles"
+          }
+        },
+        {
+          "name": "POST Create Vehicle",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/vehicles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registrationNumber\": \"KA05MN4321\",\n  \"make\": \"Kia\",\n  \"model\": \"Seltos\",\n  \"year\": 2024,\n  \"fuelType\": \"Petrol\",\n  \"customerId\": 1,\n  \"odometerReading\": 8500\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Duplicate Vehicle Registration (Expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/vehicles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registrationNumber\": \"KA01AB1234\",\n  \"make\": \"Maruti Suzuki\",\n  \"model\": \"Swift\",\n  \"year\": 2021,\n  \"fuelType\": \"Petrol\",\n  \"customerId\": 1,\n  \"odometerReading\": 32450\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Update Vehicle",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/vehicles/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registrationNumber\": \"KA01AB1234\",\n  \"make\": \"Maruti Suzuki\",\n  \"model\": \"Swift\",\n  \"year\": 2021,\n  \"fuelType\": \"Petrol\",\n  \"customerId\": 1,\n  \"odometerReading\": 33100\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE Vehicle (unreferenced)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/vehicles/7"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Service Bookings",
+      "item": [
+        {
+          "name": "GET All Service Bookings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/service-bookings"
+          }
+        },
+        {
+          "name": "POST Create Service Booking",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/service-bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingNumber\": \"BK-2026-0099\",\n  \"vehicleId\": 1,\n  \"preferredDate\": \"2026-12-28\",\n  \"complaint\": \"Routine brake check and wheel alignment\",\n  \"bookingStatus\": \"Confirmed\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Update Service Booking",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/service-bookings/5",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingNumber\": \"BK-2026-0005\",\n  \"vehicleId\": 5,\n  \"preferredDate\": \"2026-12-24\",\n  \"complaint\": \"Steering vibration above 80 km/h - confirmed slot\",\n  \"bookingStatus\": \"Confirmed\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE Service Booking (without job card)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/service-bookings/7"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Technicians",
+      "item": [
+        {
+          "name": "GET All Technicians",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/technicians"
+          }
+        },
+        {
+          "name": "POST Create Technician",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/technicians",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"technicianCode\": \"TECH-06\",\n  \"fullName\": \"Siddharth Menon\",\n  \"skillArea\": \"Hybrid & Diagnostics\",\n  \"phone\": \"9900112240\",\n  \"availabilityStatus\": \"Available\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Update Technician",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/technicians/2",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"technicianCode\": \"TECH-02\",\n  \"fullName\": \"Meera Iyer\",\n  \"skillArea\": \"Electrical & EV Systems\",\n  \"phone\": \"9900112234\",\n  \"availabilityStatus\": \"Busy\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE Technician (no active jobs)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/technicians/6"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Job Cards & Dashboard",
+      "item": [
+        {
+          "name": "GET Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/job-cards/dashboard"
+          }
+        },
+        {
+          "name": "GET All Job Cards",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/job-cards"
+          }
+        },
+        {
+          "name": "GET Completed Jobs Report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/job-cards/completed"
+          }
+        },
+        {
+          "name": "POST Create Job Card from Booking 5",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/job-cards",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jobCardNumber\": \"JC-2026-0005\",\n  \"bookingId\": 5,\n  \"technicianId\": 2,\n  \"promisedDate\": \"2026-12-26\",\n  \"labourEstimate\": 2400.00,\n  \"jobStatus\": \"Open\",\n  \"completionNotes\": \"Tasks: [PENDING] Wheel balancing (900.00); [PENDING] Alignment check (1500.00).\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST Invalid Estimate (Expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/job-cards",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jobCardNumber\": \"JC-2026-BAD1\",\n  \"bookingId\": 6,\n  \"technicianId\": 2,\n  \"promisedDate\": \"2026-12-26\",\n  \"labourEstimate\": -500.00,\n  \"jobStatus\": \"Open\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT Invalid Status Transition Open->Delivered (Expect 400)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/job-cards/4",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jobCardNumber\": \"JC-2026-0004\",\n  \"bookingId\": 4,\n  \"technicianId\": 2,\n  \"promisedDate\": \"2026-12-21\",\n  \"labourEstimate\": 2100.00,\n  \"jobStatus\": \"Delivered\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE Completed Job Card (Expect 409)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/job-cards/1"
+          }
+        }
+      ]
+    }
+  ]
+}
